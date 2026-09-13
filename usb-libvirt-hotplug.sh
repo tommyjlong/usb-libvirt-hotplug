@@ -130,8 +130,11 @@ if [ -z "${PRODUCT}" ]; then
   exit 1
 else
   echo PRODUCT: $PRODUCT
-  DERIV_VENDOR_ID=$( echo $PRODUCT | cut -d "/" -f 1 )
-  DERIV_MODEL_ID=$( echo $PRODUCT | cut -d "/" -f 2 )
+  vendor_id=$( echo $PRODUCT | cut -d "/" -f 1 )
+  model_id=$( echo $PRODUCT | cut -d "/" -f 2 )
+  #bug fix make sure values padded out to 4 digits before search compare:
+  DERIV_VENDOR_ID=$( printf "%04X\n" "0x$vendor_id" )
+  DERIV_MODEL_ID=$( printf "%04X\n" "0x$model_id" )
 fi
 VEN_PRODUCT=$DERIV_VENDOR_ID:$DERIV_MODEL_ID
 
