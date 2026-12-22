@@ -133,8 +133,8 @@ else
   vendor_id=$( echo $PRODUCT | cut -d "/" -f 1 )
   model_id=$( echo $PRODUCT | cut -d "/" -f 2 )
   #bug fix make sure values padded out to 4 digits before search compare:
-  DERIV_VENDOR_ID=$( printf "%04X\n" "0x$vendor_id" )
-  DERIV_MODEL_ID=$( printf "%04X\n" "0x$model_id" )
+  DERIV_VENDOR_ID=$( printf "%04x\n" "0x$vendor_id" )
+  DERIV_MODEL_ID=$( printf "%04x\n" "0x$model_id" )
 fi
 VEN_PRODUCT=$DERIV_VENDOR_ID:$DERIV_MODEL_ID
 
